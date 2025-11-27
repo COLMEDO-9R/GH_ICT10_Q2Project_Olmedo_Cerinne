@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://pyscript.net/releases/2025.7.3/core.css">
+<script type="module" src="https://pyscript.net/releases/2025.7.3/core.js"></script>
+<title>Lunaria High School</title>
+
+<style>
+body {
+    background-image: url('https://i.pinimg.com/1200x/e4/b3/19/e4b3198a9bec454d235c21c2617eddb2.jpg');
+    background-size: cover;       
+    background-repeat: no-repeat; 
+    background-position: center;  
+    font-family: Poppins, sans-serif;
+    margin: 0;
+}
+
+.navbar {
+    background: #af8bee;
+    padding: 15px;
+    text-align: center;
+}
+.navbar a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.navbar a:hover { color: #ffd6ff; }
+
+.section {
+    display: none;
+    max-width: 500px;
+    margin: 40px auto;
+    background: #f8f0ff;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 15px rgba(122,77,200,0.3);
+    text-align: center;
+    border: 3px solid #681c9b;
+}
+input, select {
+    width: 85%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 12px;
+    border: 2px solid #c8a6ff;
+    outline: none;
+    font-size: 16px;
+    background-color: #f4e8ff;
+    text-align: center;
+}
+input:focus, select:focus { border-color: #551c9b; background-color: #e8d8ff; }
+button, input[type="button"] {
+    background: #601c9b;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(115, 28, 155, 0.4);
+}
+button:hover, input[type="button"]:hover { background: #7a0f2b; }
+
+.output {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #7a4dc8;
+    padding: 12px;
+    background: #f3eaff;
+    border: 2px dashed #c8a6ff;
+    border-radius: 15px;
+    display: inline-block;
+    min-width: 200px;
+}
+
+.home-card {
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(155,28,49,0.2);
+    border: 3px solid #e3b6ff;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+}
+
+.home-card h1 {
+    color: #571c9b;
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.home-card p {
+    font-size: 16px;
+    color: #7a4dc8;
+    line-height: 1.6;
+}
+
+/* Simple fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a onclick="showSection('home')">Home</a>
+    <a onclick="showSection('gwa')">GWA Calculator</a>
+    <a onclick="showSection('clubs')">School Clubs</a>
+</div>
+
+<!-- HOME -->
+<div id="home" class="section" style="display:block;">
+    <div class="home-card">
+        <h1>🌙 Welcome to Lunaria High School 🌙</h1>
+        <p>
+            At Lunaria High School, we strive to create a nurturing and inspiring environment for every student. 
+            Our school offers a variety of academic programs, extracurricular activities, and clubs designed to help students explore their interests and develop their talents. 
+            From STEM projects to arts, music, and sports, Lunaria encourages curiosity, creativity, and teamwork. 
+            Our dedicated teachers guide students toward academic excellence while fostering personal growth and community involvement. 
+            Explore the features of our website to learn more about our <strong>GWA Calculator</strong> and <strong>School Club Information</strong>. 🌟
+        </p>
+    </div>
+</div>
+
+
+
+<!-- GWA CALCULATOR -->
+<div id="gwa" class="section">
+    <h2>🌙 GWA Calculator 🌙</h2>
+    <input id="grade1" type="number" placeholder="Enter Grade 1"><br>
+    <input id="grade2" type="number" placeholder="Enter Grade 2"><br>
+    <input id="grade3" type="number" placeholder="Enter Grade 3"><br>
+    <input id="grade4" type="number" placeholder="Enter Grade 4"><br>
+    <input id="grade5" type="number" placeholder="Enter Grade 5"><br>
+    <input type="button" py-click="compute_gwa" value="Compute GWA">
+    <div id="output" class="output"></div>
+</div>
+
+<!-- SCHOOL CLUBS -->
+<div id="clubs" class="section">
+    <h2>🎨 School Clubs 🎶</h2>
+    <select id="club">
+        <option>Science Club</option>
+        <option>Arts Club</option>
+        <option>Music Club</option>
+        <option>Sports Club</option>
+    </select><br>
+    <input type="button" py-click="show_club" value="Show Info">
+    <div id="clubOutput" class="output"></div>
+</div>
+
+<script>
+// Section switching
+function showSection(id){
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+</script>
+
+<script type="py" src="main.py"></script>
+
+</body>
+</html>
